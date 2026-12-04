@@ -38,8 +38,9 @@ yarn-error.log*
 /data/
 /backups/
 
-# vercel
+# vercel & netlify
 .vercel
+.netlify
 
 # typescript
 *.tsbuildinfo

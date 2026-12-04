@@ -1,7 +1,7 @@
 "use client";
 
 import { motion, AnimatePresence } from "framer-motion";
-import { Check, Loader2, ShieldCheck, Ticket, X } from "lucide-react";
+import { Check, ShieldCheck, X } from "lucide-react";
 import type { PublicCandidate } from "@/lib/types";
 import {
   getCharacterTheme,
@@ -10,25 +10,13 @@ import {
 
 export function VoteConfirmModal({
   candidate,
-  requireGuestCode,
-  guestCode,
-  onGuestCodeChange,
-  submitting,
-  error,
   onCancel,
   onConfirm,
 }: {
   candidate: PublicCandidate | null;
-  requireGuestCode: boolean;
-  guestCode: string;
-  onGuestCodeChange: (value: string) => void;
-  submitting: boolean;
-  error: string | null;
   onCancel: () => void;
   onConfirm: () => void;
 }) {
-  const needsCodeInput = requireGuestCode || guestCode.trim().length > 0;
-  const codeMissing = requireGuestCode && guestCode.trim().length === 0;
   const theme = candidate
     ? getCharacterTheme(candidate.name, candidate.photoUrl)
     : null;
@@ -59,9 +47,8 @@ export function VoteConfirmModal({
               </span>
               <button
                 type="button"
-                disabled={submitting}
                 onClick={onCancel}
-                className="rounded-full p-2 text-sky-200/70 hover:bg-white/10 hover:text-white"
+                className="cursor-pointer rounded-full p-2 text-sky-200/70 hover:bg-white/10 hover:text-white"
                 aria-label="Cerrar"
               >
                 <X className="h-5 w-5" />
@@ -99,66 +86,25 @@ export function VoteConfirmModal({
               )}
 
               <p className="mt-3 text-xs leading-relaxed text-sky-200/75">
-                Solo puedes emitir un voto en esta ronda. ¡Haz que cuente!
+                Solo puedes participar una vez desde este navegador. ¡Haz que
+                cuente!
               </p>
             </div>
-
-            {needsCodeInput && (
-              <div className="mt-4">
-                <label
-                  htmlFor="guest-code-input"
-                  className="mb-1.5 flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-cyan-200"
-                >
-                  <Ticket className="h-3.5 w-3.5" />
-                  <span>
-                    Código de Invitado {requireGuestCode ? "*" : "(opcional)"}
-                  </span>
-                </label>
-                <input
-                  id="guest-code-input"
-                  type="text"
-                  autoCapitalize="characters"
-                  value={guestCode}
-                  onChange={(e) =>
-                    onGuestCodeChange(e.target.value.toUpperCase())
-                  }
-                  placeholder="Ej. VASA-7K4M9P"
-                  className="w-full rounded-xl border border-cyan-400/45 bg-[#04091C]/90 px-4 py-3 text-center font-mono text-base font-bold tracking-widest text-cyan-100 placeholder-sky-300/40 outline-none focus:border-cyan-300"
-                />
-              </div>
-            )}
-
-            {error && (
-              <div className="mt-4 rounded-xl border border-rose-400/55 bg-rose-950/70 px-4 py-3 text-center text-xs font-semibold text-rose-100">
-                {error}
-              </div>
-            )}
 
             <div className="mt-6 space-y-2.5">
               <button
                 type="button"
-                disabled={submitting || codeMissing}
                 onClick={onConfirm}
-                className={`flex min-h-[52px] w-full cursor-pointer items-center justify-center gap-2 rounded-2xl px-5 py-3.5 text-base font-black uppercase tracking-wide transition active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60 ${theme.buttonClasses}`}
+                className={`flex min-h-[52px] w-full cursor-pointer items-center justify-center gap-2 rounded-2xl px-5 py-3.5 text-base font-black uppercase tracking-wide transition active:scale-[0.98] ${theme.buttonClasses}`}
               >
-                {submitting ? (
-                  <>
-                    <Loader2 className="h-5 w-5 animate-spin" />
-                    <span>Registrando voto...</span>
-                  </>
-                ) : (
-                  <>
-                    <Check className="h-5 w-5" />
-                    <span>¡Sí, confirmar mi voto!</span>
-                  </>
-                )}
+                <Check className="h-5 w-5" />
+                <span>¡Sí, confirmar mi voto!</span>
               </button>
 
               <button
                 type="button"
-                disabled={submitting}
                 onClick={onCancel}
-                className="flex min-h-[46px] w-full cursor-pointer items-center justify-center rounded-2xl border border-white/15 bg-white/5 px-5 py-3 text-sm font-semibold text-sky-100 transition hover:bg-white/10 disabled:opacity-50"
+                className="flex min-h-[46px] w-full cursor-pointer items-center justify-center rounded-2xl border border-white/15 bg-white/5 px-5 py-3 text-sm font-semibold text-sky-100 transition hover:bg-white/10"
               >
                 Cambiar elección
               </button>
